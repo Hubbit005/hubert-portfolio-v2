@@ -51,7 +51,7 @@ Keep the lamp hotspot near the same spot (about 62 % across, 42 % down): the "be
 
 ## Decisions I made along the way
 
-- **No Three.js.** None of the effects needed real 3D. The lamp, the split and the peel are layered images moved with transforms; the water is a 2D canvas. That keeps the bundle small (about 56 kB of JS gzipped, mostly GSAP).
+- **No Three.js.** None of the effects needed real 3D. The lamp, the split and the peel are layered images moved with transforms; the water is a 2D canvas. That keeps the bundle small (about 60 kB of JS gzipped, mostly GSAP).
 - **Motion budget.** The lamp, the before/after split, the card tilt and glare, and the horizontal track move only with `transform` and `opacity`. The PPF peel is the one exception: the film is cut with `clip-path` and the flap is an SVG polygon, because that is what the effect is. Canvas loops run only while their section is on screen and stop when the tab is hidden.
 - **Placeholders are switched at build time.** `vite.config.js` checks whether the photos exist and sets `__HAS_HERO__` / `__HAS_MACRO__`, so a missing file never causes a 404.
 - **Fonts.** Panchang and Satoshi load from the Fontshare CDN (their licence is free for commercial use, and Fontshare serves them). JetBrains Mono is bundled from npm.
