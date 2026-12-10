@@ -193,3 +193,17 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 0.95;
 .ba__tag { position: absolute; top: 1.25rem; padding: 0.45rem 0.7rem; border-radius: 999px; background: rgba(10, 10, 11, 0.6); color: var(--ink-soft); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 .ba__tag--l { left: 1.25rem; }
 .ba__tag--r { right: 1.25rem; color: var(--led); }
+
+/* ==========================================================================
+   4 · Ceramic (water simulation)
+   ========================================================================== */
+.ceramic { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: flex-end; padding: clamp(6rem, 14vh, 10rem) var(--pad) clamp(3rem, 8vh, 6rem); overflow: hidden; touch-action: pan-y;
+  background:
+    linear-gradient(172deg, transparent 38%, rgba(159, 216, 255, 0.07) 46%, rgba(230, 245, 255, 0.16) 49%, rgba(159, 216, 255, 0.06) 52%, transparent 60%),
+    radial-gradient(80% 70% at 70% 30%, #1a1c21 0%, #0c0d0f 55%, #070708 100%);
+}
+.ceramic::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(0deg, rgba(10,10,11,0.92) 0%, rgba(10,10,11,0.55) 30%, transparent 58%); z-index: 1; }
+.ceramic__canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ceramic__copy { position: relative; z-index: 2; max-width: 44rem; display: grid; gap: 1.5rem; pointer-events: none; }
+.ceramic__copy .specs { max-width: 26rem; }
+.ceramic__hint { position: absolute; z-index: 2; top: clamp(6rem, 14vh, 9rem); right: var(--pad); color: var(--ink-mute); }

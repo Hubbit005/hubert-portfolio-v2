@@ -7,6 +7,7 @@ import { initCursor, initMagnetic } from './cursor.js';
 import { initHero } from './hero.js';
 import { runLoader } from './loader.js';
 import { initCorrection } from './correction.js';
+import { initCeramic } from './ceramic.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -37,6 +38,7 @@ initMagnetic();
 const hero = initHero();
 
 initCorrection();
+initCeramic();
 
 runLoader({ ready: hero.ready, lenis, onReveal: hero.intro });
 
