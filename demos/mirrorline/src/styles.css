@@ -242,3 +242,29 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 0.95;
   .ppf__list p { font-size: 0.88rem; line-height: 1.4; }
   .ppf__label { margin-top: 0.5rem; }
 }
+
+/* ==========================================================================
+   6 · Packages (tilt cards)
+   ========================================================================== */
+.packages__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--gap); flex-wrap: wrap; margin-bottom: clamp(2.5rem, 7vh, 5rem); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 1.6vw, 1.5rem); perspective: 1200px; }
+@media (max-width: 980px) { .cards { grid-template-columns: 1fr; max-width: 34rem; } }
+.card { position: relative; }
+.card__in { position: relative; height: 100%; display: flex; flex-direction: column; gap: 1.1rem; padding: clamp(1.5rem, 2.4vw, 2.25rem); border-radius: var(--radius); overflow: hidden;
+  background: linear-gradient(160deg, #18191d 0%, #0f1012 60%, #0c0c0e 100%); border: 1px solid var(--line);
+  transform-style: preserve-3d; will-change: transform; }
+.card--feat .card__in { border-color: rgba(159, 216, 255, 0.35); background: linear-gradient(160deg, #1b2027 0%, #101215 60%, #0c0c0e 100%); }
+.card--feat .card__in::before { content: ''; position: absolute; left: 10%; right: 10%; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--led), #fff, var(--led), transparent); }
+.card__glare { position: absolute; left: -50%; top: -50%; width: 200%; height: 200%; pointer-events: none; opacity: 0; will-change: transform, opacity;
+  background: radial-gradient(closest-side, rgba(225, 242, 255, 0.16), rgba(159, 216, 255, 0.05) 45%, transparent 70%); mix-blend-mode: screen; }
+.card__top { display: flex; justify-content: space-between; align-items: center; color: var(--ink-mute); }
+.card__tag { color: var(--led); }
+.card__name { font-size: clamp(1.8rem, 2.6vw, 2.6rem); }
+.card__price { font-size: clamp(2rem, 3.2vw, 3rem); font-weight: 500; letter-spacing: -0.02em; text-transform: none; color: var(--ink); }
+.card__price span { font-size: 0.45em; color: var(--ink-soft); letter-spacing: 0; }
+.card__desc { color: var(--ink-soft); }
+.card__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.95rem; }
+.card__list li { display: flex; gap: 0.7rem; align-items: baseline; }
+.card__list li::before { content: ''; flex: none; width: 10px; height: 1px; background: var(--led); transform: translateY(-0.3em); }
+.card__foot { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.card__time { color: var(--ink-mute); }
