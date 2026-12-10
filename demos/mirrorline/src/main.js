@@ -6,6 +6,7 @@ import { gsap, ScrollTrigger, reduced } from './env.js';
 import { initCursor, initMagnetic } from './cursor.js';
 import { initHero } from './hero.js';
 import { runLoader } from './loader.js';
+import { initCorrection } from './correction.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -34,6 +35,8 @@ document.addEventListener('click', (e) => {
 initCursor();
 initMagnetic();
 const hero = initHero();
+
+initCorrection();
 
 runLoader({ ready: hero.ready, lenis, onReveal: hero.intro });
 
