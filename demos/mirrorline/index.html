@@ -102,6 +102,43 @@
 
     <div class="led-rule" aria-hidden="true"></div>
 
+    <!-- 5 · PPF: pinned, the film peels back as you scroll -->
+    <section class="ppf" id="ppf" aria-labelledby="ppf-title">
+      <div class="ppf__pin">
+        <div class="ppf__visual" aria-hidden="true">
+          <div class="ppf__panel">
+            <div class="ppf__clip">
+              <img class="ppf__paint" alt="" width="1920" height="1080" loading="lazy" />
+              <div class="ppf__film"><img alt="" width="1920" height="1080" loading="lazy" /><span class="ppf__wear"></span><span class="ppf__sheen"></span></div>
+            </div>
+            <svg class="ppf__flap" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="flapG" gradientUnits="userSpaceOnUse">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.85"/>
+                  <stop offset="0.12" stop-color="#cfe9fa" stop-opacity="0.5"/>
+                  <stop offset="0.6" stop-color="#8aa3b4" stop-opacity="0.32"/>
+                  <stop offset="1" stop-color="#3d4954" stop-opacity="0.5"/>
+                </linearGradient>
+              </defs>
+              <polygon class="ppf__flap-shadow"/>
+              <polygon class="ppf__flap-body" fill="url(#flapG)"/>
+              <line class="ppf__edge"/>
+            </svg>
+          </div>
+          <p class="ppf__label mono"><span>Film</span><span>Paint underneath</span></p>
+        </div>
+        <div class="ppf__copy">
+          <h2 class="h2 reveal" id="ppf-title">A second skin.</h2>
+          <p class="lede">Clear film, cut by plotter for every panel and wrapped past the edges. It takes the damage so the paint never has to.</p>
+          <ol class="ppf__list">
+            <li><span class="mono">01 Impact</span><h3>Stone chips stop at the film</h3><p>A clear urethane layer takes the hit on the bonnet, bumper and mirrors.</p></li>
+            <li><span class="mono">02 Self-healing</span><h3>Light scratches close with heat</h3><p>Sun or warm water is enough for the top coat to level fine marks.</p></li>
+            <li><span class="mono">03 Finish</span><h3>Gloss stays, or goes satin</h3><p>Optically clear film, or a satin film that turns gloss paint matte.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
     <!--SECTIONS-->
   </main>
 

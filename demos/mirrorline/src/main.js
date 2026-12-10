@@ -8,6 +8,7 @@ import { initHero } from './hero.js';
 import { runLoader } from './loader.js';
 import { initCorrection } from './correction.js';
 import { initCeramic } from './ceramic.js';
+import { initPPF } from './ppf.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -39,6 +40,7 @@ const hero = initHero();
 
 initCorrection();
 initCeramic();
+initPPF();
 
 runLoader({ ready: hero.ready, lenis, onReveal: hero.intro });
 
