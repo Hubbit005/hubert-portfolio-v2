@@ -65,17 +65,20 @@ export function initPPF() {
     const u = (q) => (W - q[0]) + q[1];
     const box = [[0, 0], [W, 0], [W, H], [0, H]];
     const keep = clip(box, (q) => u(q) - s);
-    const gone = clip(box, (q) => s - u(q));
+    // Only a band next to the fold is still attached and curling; the rest has rolled away.
+    const curl = Math.min(W, H) * 0.24;
+    const gone = clip(clip(box, (q) => s - u(q)), (q) => u(q) - (s - curl));
     film.style.clipPath = keep.length ? `polygon(${keep.map((q) => `${q[0].toFixed(1)}px ${q[1].toFixed(1)}px`).join(',')})` : 'polygon(0 0,0 0,0 0)';
     const flap = gone.map((q) => { const d = u(q) - s; return [q[0] + d, q[1] - d]; });
     const pts = flap.map((q) => q.map((n) => n.toFixed(1)).join(',')).join(' ');
     body.setAttribute('points', pts);
     shadow.setAttribute('points', pts);
     const onLine = gone.filter((q) => Math.abs(u(q) - s) < 0.5);
+    svg.style.opacity = p > 0.985 ? 0 : 1;
     if (onLine.length >= 2) {
       const [a, b] = onLine;
       edge.setAttribute('x1', a[0]); edge.setAttribute('y1', a[1]); edge.setAttribute('x2', b[0]); edge.setAttribute('y2', b[1]);
-      const fx = (a[0] + b[0]) / 2, fy = (a[1] + b[1]) / 2, L = Math.min(s, W + H) * 0.5;
+      const fx = (a[0] + b[0]) / 2, fy = (a[1] + b[1]) / 2, L = Math.min(s, curl) * 0.71;
       grad.setAttribute('x1', fx); grad.setAttribute('y1', fy); grad.setAttribute('x2', fx - L); grad.setAttribute('y2', fy + L);
       edge.style.opacity = 1;
     } else edge.style.opacity = 0;

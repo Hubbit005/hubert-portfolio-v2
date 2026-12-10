@@ -131,6 +131,7 @@ export function initCeramic() {
 
   resize();
   let t;
-  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(resize, 150); }).observe(section);
+  let lastW = W;
+  new ResizeObserver(() => { clearTimeout(t); t = setTimeout(() => { if (Math.abs(section.clientWidth - lastW) > 2 || !drops.length) { lastW = section.clientWidth; resize(); } }, 150); }).observe(section);
   if (!reduced) whileVisible(section, step);
 }

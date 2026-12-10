@@ -29,3 +29,20 @@ export function splitWords(el) {
   el.dataset.split = '1';
   return el.querySelectorAll('.line > span');
 }
+
+// Panchang is a very wide face: shrink any heading whose longest word would overflow its box.
+export function fitHeadings() {
+  const els = document.querySelectorAll('h1, h2, h3, [data-fit]');
+  const run = () => els.forEach((el) => {
+    el.style.fontSize = '';
+    const parts = [el, ...el.querySelectorAll('.line')];
+    const over = Math.max(...parts.map((p) => p.scrollWidth / Math.max(1, p.clientWidth)));
+    if (over > 1.01) el.style.fontSize = (parseFloat(getComputedStyle(el).fontSize) / over) * 0.97 + 'px';
+  });
+  run();
+  const mirror = document.querySelector('.hero__mirror');
+  const sync = () => { if (mirror) mirror.style.fontSize = document.querySelector('.hero__title').style.fontSize; };
+  sync();
+  document.fonts?.ready.then(() => { run(); sync(); ScrollTrigger.refresh(); });
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { run(); sync(); }, 150); });
+}

@@ -2,7 +2,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import './styles.css';
 import Lenis from 'lenis';
-import { gsap, ScrollTrigger, reduced } from './env.js';
+import { gsap, ScrollTrigger, reduced, fitHeadings } from './env.js';
 import { initCursor, initMagnetic } from './cursor.js';
 import { initHero } from './hero.js';
 import { runLoader } from './loader.js';
@@ -38,6 +38,7 @@ document.addEventListener('click', (e) => {
   if (id !== '#top') el.setAttribute('tabindex', '-1'), el.focus({ preventScroll: true });
 });
 
+fitHeadings();
 initCursor();
 initMagnetic();
 const hero = initHero();
