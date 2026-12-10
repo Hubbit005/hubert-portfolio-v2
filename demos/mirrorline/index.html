@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mirrorline Studio · Paint, perfected.</title>
+  <meta name="description" content="Mirrorline Studio is a fictional premium detailing studio: ceramic coatings, paint protection film and paint correction. A concept project." />
+  <meta name="theme-color" content="#0A0A0B" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Crect x='6' y='15' width='20' height='2' fill='%239FD8FF'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=panchang@500,700,800&f[]=satoshi@400,500,700&display=swap" />
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- 1 · Loader: an LED strip sweeps the dark, then the studio opens -->
+  <div class="loader" aria-hidden="true">
+    <div class="loader__half loader__half--top"></div>
+    <div class="loader__half loader__half--bottom"></div>
+    <div class="loader__line"><span class="loader__glow"></span><span class="loader__core"></span><span class="loader__spark"></span></div>
+    <p class="loader__label mono">Mirrorline Studio <span class="loader__pct">00</span></p>
+  </div>
+
+  <div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#top" aria-label="Mirrorline Studio, back to top">
+      <span class="nav__mark" aria-hidden="true"></span>Mirrorline
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#correction">Correction</a>
+      <a href="#ceramic">Ceramic</a>
+      <a href="#ppf">PPF</a>
+      <a href="#packages">Packages</a>
+    </nav>
+    <a class="btn btn--ghost nav__cta" data-magnetic href="#book"><span>Book an inspection</span></a>
+  </header>
+
+  <main id="main">
+    <!-- 2 · Hero: the cursor is an inspection lamp -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__stage">
+        <img class="hero__img hero__img--base" alt="A low sports car in a dark studio, LED light strips reflected along its paint" width="1920" height="1080" fetchpriority="high" />
+        <div class="lamp" aria-hidden="true">
+          <img class="lamp__img" alt="" width="1920" height="1080" />
+          <span class="lamp__hot"></span>
+        </div>
+        <div class="hero__shade" aria-hidden="true"></div>
+      </div>
+      <div class="hero__copy">
+        <p class="hero__meta mono"><span>Ceramic</span><span>PPF</span><span>Correction</span><span>Gorzów Wlkp.</span></p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="line"><span>Paint,</span></span>
+          <span class="line"><span>perfected.</span></span>
+        </h1>
+        <p class="hero__mirror" aria-hidden="true"><span>perfected.</span></p>
+        <div class="hero__foot">
+          <p class="hero__lede">A detailing studio that treats paint like optics. Every panel is corrected, coated and signed off under inspection light.</p>
+          <p class="hero__hint mono" data-hint-desktop="Move the lamp across the paint" data-hint-touch="Touch the paint to light it">Move the lamp across the paint</p>
+        </div>
+      </div>
+    </section>
+
+    <!--SECTIONS-->
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
