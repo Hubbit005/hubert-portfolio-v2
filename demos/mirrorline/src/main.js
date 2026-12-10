@@ -11,6 +11,8 @@ import { initCeramic } from './ceramic.js';
 import { initPPF } from './ppf.js';
 import { initPackages } from './packages.js';
 import { initProcess } from './process.js';
+import { initBook } from './book.js';
+import { initMotion } from './motion.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -45,6 +47,8 @@ initCeramic();
 initPPF();
 initPackages();
 initProcess();
+initBook();
+initMotion();
 
 runLoader({ ready: hero.ready, lenis, onReveal: hero.intro });
 

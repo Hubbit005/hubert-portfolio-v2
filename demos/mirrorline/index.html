@@ -229,8 +229,54 @@
       </div>
     </section>
 
-    <!--SECTIONS-->
+    <!-- 8 · Book an inspection -->
+    <section class="section book" id="book" aria-labelledby="book-title">
+      <div class="book__grid">
+        <div class="book__copy">
+          <h2 class="book__title reveal" id="book-title">Book an inspection</h2>
+          <p class="lede">Thirty minutes under the lamps. We measure the paint, map every defect and tell you what is worth doing. No charge, no obligation.</p>
+        </div>
+        <form class="form" novalidate>
+          <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required /></div>
+          <div class="field"><label for="f-contact">Email or phone</label><input id="f-contact" name="contact" autocomplete="email" required /></div>
+          <div class="field"><label for="f-car">Car</label><input id="f-car" name="car" placeholder="Make, model, year" /></div>
+          <div class="field"><label for="f-service">Interested in</label>
+            <select id="f-service" name="service">
+              <option value="Not sure yet">Not sure yet</option>
+              <option>Gloss</option><option>Ceramic</option><option>Full Shield</option>
+            </select>
+          </div>
+          <div class="field field--wide"><label for="f-note">Anything we should know</label><textarea id="f-note" name="note" rows="3"></textarea></div>
+          <div class="form__foot">
+            <p class="form__msg" role="status" aria-live="polite"></p>
+            <button class="btn btn--solid" type="submit" data-magnetic><span>Book an inspection</span></button>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <p class="mono footer__k">Studio</p>
+        <address>ul. Lakiernicza 7<br />66-400 Gorzów Wielkopolski<br />Poland</address>
+      </div>
+      <div>
+        <p class="mono footer__k">Hours</p>
+        <p>Mon–Fri &nbsp;8:00–18:00<br />Sat &nbsp;9:00–14:00<br />Sun &nbsp;closed</p>
+      </div>
+      <div>
+        <p class="mono footer__k">Contact</p>
+        <p><a href="mailto:studio@mirrorline.example">studio@mirrorline.example</a><br />+48 95 000 00 00</p>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Mirrorline</p>
+    <div class="footer__base mono">
+      <span>© 2026 Mirrorline Studio</span>
+      <span>Concept project — fictional brand</span>
+    </div>
+  </footer>
 
   <script type="module" src="/src/main.js"></script>
 </body>
