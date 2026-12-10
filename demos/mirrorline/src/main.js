@@ -10,6 +10,7 @@ import { initCorrection } from './correction.js';
 import { initCeramic } from './ceramic.js';
 import { initPPF } from './ppf.js';
 import { initPackages } from './packages.js';
+import { initProcess } from './process.js';
 
 history.scrollRestoration = 'manual';
 scrollTo(0, 0);
@@ -43,6 +44,7 @@ initCorrection();
 initCeramic();
 initPPF();
 initPackages();
+initProcess();
 
 runLoader({ ready: hero.ready, lenis, onReveal: hero.intro });
 

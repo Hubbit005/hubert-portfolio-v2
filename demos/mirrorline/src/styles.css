@@ -268,3 +268,29 @@ h1, h2, h3 { font-family: var(--f-display); font-weight: 700; line-height: 0.95;
 .card__list li::before { content: ''; flex: none; width: 10px; height: 1px; background: var(--led); transform: translateY(-0.3em); }
 .card__foot { margin-top: auto; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
 .card__time { color: var(--ink-mute); }
+
+/* ==========================================================================
+   7 · Process (horizontal)
+   ========================================================================== */
+.process { position: relative; background: var(--bg-2); }
+.process__pin { height: 100vh; height: 100svh; overflow: hidden; display: flex; align-items: center; }
+.process__track { display: flex; align-items: stretch; gap: clamp(1.5rem, 4vw, 4rem); padding: 0 var(--pad); will-change: transform; }
+.process__intro { flex: none; width: min(42rem, 80vw); display: flex; flex-direction: column; justify-content: center; gap: 2rem; }
+.process__route { color: var(--ink-mute); }
+.process__steps { display: flex; gap: clamp(1rem, 2vw, 2rem); list-style: none; margin: 0; padding: 0; }
+.step { position: relative; flex: none; width: clamp(18rem, 34vw, 34rem); min-height: min(62vh, 36rem); display: flex; flex-direction: column; gap: 1.25rem; padding: clamp(1.5rem, 3vw, 2.75rem); border-radius: var(--radius); border: 1px solid var(--line); background: linear-gradient(180deg, #16171b, #0e0f11); overflow: hidden; }
+.step__no { color: var(--led); }
+.step__name { font-size: clamp(2.2rem, 4.6vw, 4.6rem); margin-top: auto; overflow-wrap: anywhere; }
+.step__text { color: var(--ink-soft); max-width: 30ch; }
+.step__bar { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(255, 255, 255, 0.06); }
+.step__bar span { position: absolute; inset: 0; background: linear-gradient(90deg, var(--led), #fff); transform: scaleX(0); transform-origin: 0 50%; }
+@media (max-width: 760px) {
+  .step { width: 80vw; min-height: 58svh; }
+  .process__intro { width: 82vw; }
+}
+/* Static fallback: stacked, no pin */
+.process.is-static .process__pin { height: auto; padding: clamp(6rem, 14vh, 10rem) 0; }
+.process.is-static .process__track { flex-direction: column; }
+.process.is-static .process__steps { flex-direction: column; }
+.process.is-static .step { width: auto; min-height: 0; }
+.process.is-static .step__bar span { transform: none; }
