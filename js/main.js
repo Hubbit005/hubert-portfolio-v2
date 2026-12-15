@@ -1,9 +1,10 @@
 // Wejście strony głównej (wersja 3): glify, przewijanie sekcja po sekcji, scena z kryształem.
-import { renderGlyphs } from './glyphs.js?v=20261211';
-import { hideLoader } from './loader.js?v=20261211';
-import { initLang } from './i18n.js?v=20261211';
-import { addInertia } from './inertia.js?v=20261211';
-import { initHeroBlur } from './hero-blur.js?v=20261211';
+import { renderGlyphs } from './glyphs.js?v=20261215';
+import { hideLoader } from './loader.js?v=20261215';
+import { initLang } from './i18n.js?v=20261215';
+import { addInertia } from './inertia.js?v=20261215';
+import { initHeroBlur } from './hero-blur.js?v=20261215';
+import { fillMail, initPhone } from './contact.js?v=20261215';
 
 const html = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -11,6 +12,8 @@ const weak = navigator.hardwareConcurrency <= 2 || navigator.deviceMemory <= 2;
 const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
 const phone = matchMedia('(max-width: 899px)'); // układ telefonu (css: .home do 899 px)
 
+fillMail();
+initPhone();
 initLang();
 await renderGlyphs();
 initHeroBlur();
@@ -44,6 +47,8 @@ function startMotion() {
   const secs = [...document.querySelectorAll('.sec')];
   const links = [...document.querySelectorAll('.works__list a')];
   const HOLD = .4, STEP = 1 + HOLD, END = (secs.length - 1) * STEP + HOLD; // w ekranach przewijania
+  // My Story bywa wyższa niż ekran: w czasie postoju sekcji treść przesuwa się od góry do dołu.
+  const tall = document.querySelector('.story .frame'), tallSec = tall.parentElement, iTall = secs.indexOf(tallSec);
 
   const lenis = new Lenis({ autoRaf: false });
   gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -84,11 +89,16 @@ function startMotion() {
       s.style.pointerEvents = o > .5 ? '' : 'none';
     });
     active = t > .5 ? k + 1 : k;
+    const h = Math.min(1, Math.max(0, (p - iTall * STEP) / HOLD));
+    tall.style.transform = `translate3d(0, ${-Math.max(0, tall.offsetHeight - tallSec.clientHeight) * h}px, 0)`;
     return { k, t: Math.min(1, t) };
   }
 
   // Klawiatura: fokus w ukrytej sekcji przewija do niej (kolejność tabulacji bez zmian).
-  secs.forEach((s, i) => s.addEventListener('focusin', () => { if (active !== i) goTo(i); }));
+  secs.forEach((s, i) => s.addEventListener('focusin', () => {
+    if (s === tallSec) goTo(i + HOLD / STEP); // linki My Story są na końcu tekstu: postój przewinięty do dołu
+    else if (active !== i) goTo(i);
+  }));
   const hashIndex = secs.findIndex((s) => '#' + s.id === location.hash);
   if (hashIndex > 0) requestAnimationFrame(() => goTo(hashIndex));
   document.addEventListener('click', (e) => {
@@ -102,7 +112,7 @@ function startMotion() {
   gsap.ticker.add(() => { if (!gl) sections(progress(), frame()); });
 
   const start = async () => {
-    const { createScene } = await import('./scene.js?v=20261211');
+    const { createScene } = await import('./scene.js?v=20261215');
     // dotyk: tytuły zostają jako SVG w DOM (ostre natywnie), w scenie tylko tło i kryształ
     try { gl = createScene({ textEls: touch ? [] : [...document.querySelectorAll('.hero__title svg')] }); }
     catch (e) { console.warn('WebGL niedostępny, zostaje tło CSS', e); window.loader?.done('scene'); return; }
@@ -155,7 +165,7 @@ function startMotion() {
       acc = 0;
     });
 
-    const { addCrystal } = await import('./crystal.js?v=20261211');
+    const { addCrystal } = await import('./crystal.js?v=20261215');
     crystal = crystal3d = await addCrystal(gl);
     crystal.ready.then(() => window.loader?.done('scene'));
     html.classList.add('crystal');
