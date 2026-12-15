@@ -30,10 +30,25 @@
   --u: calc(100vw / 1440);
   --m: calc(100vw / 390);
   --frame-h: 900;
+
+  /* Odstępy: skala 8 px */
+  --s-8: 8px; --s-16: 16px; --s-24: 24px; --s-32: 32px; --s-48: 48px; --s-64: 64px; --s-96: 96px; --s-128: 128px;
+  --sec-pad: var(--s-128); /* padding sekcji w pionie */
+
+  /* Siatka strony głównej: desktop 12 kolumn (maks. 1280 px), tablet 8 (do 899 px), telefon 4 (do 767 px) */
+  --grid-cols: 12;
+  --grid-gutter: var(--s-24);
+  --grid-margin: var(--s-48);
+  --grid-w: min(1280px, 100vw - 2 * var(--grid-margin));
+  --grid-x: calc((100vw - var(--grid-w)) / 2); /* lewa krawędź siatki */
+  --col: calc((var(--grid-w) - (var(--grid-cols) - 1) * var(--grid-gutter)) / var(--grid-cols));
 }
 
+@media (max-width: 899px) {
+  :root { --grid-cols: 8; --grid-margin: var(--s-32); --sec-pad: var(--s-96); }
+}
 @media (max-width: 767px) {
-  :root { --u: var(--m); --frame-h: 844; }
+  :root { --u: var(--m); --frame-h: 844; --grid-cols: 4; --grid-gutter: var(--s-16); --grid-margin: 20px; --sec-pad: var(--s-64); }
 }
 /* Strona główna: układ telefonu do 899 px (strony projektów bez zmian) */
 @media (max-width: 899px) {

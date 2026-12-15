@@ -1,8 +1,9 @@
 // Dwie wersje językowe (EN domyślnie, PL). Teksty polskie w słowniku: klucz = tekst angielski z HTML.
 // Przełącznik EN / PL w lewym górnym rogu. Wybór zapamiętany w localStorage.
 import { loadGlyphs, glyphNodes } from './glyphs.js?v=20261215';
+import { EMAIL, PHONE } from './contact.js?v=20261215';
 
-const MAIL = '<a href="mailto:hubert.austria2025@gmail.com">';
+const MAIL = `<a href="mailto:${EMAIL}" data-mail="text">`;
 const IG = '<a href="https://www.instagram.com/jzf_designe/" target="_blank" rel="noopener">';
 const LI = '<a href="https://www.linkedin.com/in/hubert-j%C3%B3zef-skonieczny-50436544a/" target="_blank" rel="noopener">';
 const PL = {
@@ -11,6 +12,8 @@ const PL = {
   // hero
   'A Poland-based web designer building immersive, AI-powered websites <br>for brands that want to be remembered.':
     'Web designer z Polski. Tworzę immersyjne strony z AI <br>dla marek, które chcą zostać zapamiętane.',
+  // kontakt: przyciski pod hero, telefon obok przełącznika języka
+  'Email me': 'Napisz do mnie', 'Phone': 'Telefon', 'Call': 'Zadzwoń', [`Call ${PHONE}`]: `Zadzwoń: ${PHONE}`,
   // lista prac
   '// WEBSITE + MOTION': '// STRONA + ANIMACJE',
   '// AI AGENT': '// AGENT AI', '// BARBERSHOP WEBSITE': '// STRONA BARBERSHOPU',
@@ -36,8 +39,8 @@ const PL = {
     'Najbardziej lubię wymyślić coś, czego jeszcze nie ma, a potem to zbudować. Bez sztywnych szablonów: <b>kreatywne rozwiązywanie problemów</b> i <b>nowe narzędzia AI</b>, które testuję co tydzień.',
   'Before the web, I worked as a <b>personal trainer</b>. Powerlifting, skiing, water polo and climbing taught me the discipline I bring to every project.':
     'Zanim zająłem się stronami, pracowałem jako <b>trener personalny</b>. Trójbój, narciarstwo, piłka wodna i wspinaczka nauczyły mnie dyscypliny, którą wnoszę do każdego projektu.',
-  [`If you want to work together, <b>send me an email</b> at ${MAIL}hubert.austria2025@gmail.com</a> or find me on ${IG}Instagram</a> and ${LI}LinkedIn</a>.`]:
-    `Jeśli chcesz współpracować, <b>napisz do mnie</b> na ${MAIL}hubert.austria2025@gmail.com</a> albo znajdź mnie na ${IG}Instagramie</a> i ${LI}LinkedInie</a>.`,
+  [`If you want to work together, <b>send me an email</b> at ${MAIL}${EMAIL}</a> or find me on ${IG}Instagram</a> and ${LI}LinkedIn</a>.`]:
+    `Jeśli chcesz współpracować, <b>napisz do mnie</b> na ${MAIL}${EMAIL}</a> albo znajdź mnie na ${IG}Instagramie</a> i ${LI}LinkedInie</a>.`,
   // strony projektów
   'I designed and built the website for an industrial cleaning company from Szczecin, and I keep it up to date. I also created its visual system and a motion-graphic ad for Instagram.':
     'Zaprojektowałem i zbudowałem stronę firmy sprzątania przemysłowego ze Szczecina i dbam o jej aktualność. Stworzyłem też jej system wizualny i animowaną reklamę na Instagram.',
@@ -97,7 +100,7 @@ const PL = {
   'Story: new week, pick your weapon': 'Relacja: nowy tydzień, wybierz broń',
 };
 
-const SEL = '.hero__sub, .works__list span, .services__list b, .services__list span, .story__text p, .panel__desc, .panel__meta dt, .panel__meta dd, [data-glyph]';
+const SEL = '.hero__sub, .hero__cta a, .phone__call, .works__list span, .services__list b, .services__list span, .story__text p, .panel__desc, .panel__meta dt, .panel__meta dd, [data-glyph]';
 const store = { get: () => { try { return localStorage.getItem('lang'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('lang', v); } catch {} } };
 let lang = store.get() || 'en';
 
@@ -137,6 +140,7 @@ export function initLang(base = '') {
     if (!l || l === lang) return;
     lang = l; store.set(l); apply(base);
   });
-  document.body.append(nav);
+  const bar = document.querySelector('.topbar'); // strona główna: pasek z telefonem (js/contact.js)
+  bar ? bar.prepend(nav) : document.body.append(nav);
   apply(base);
 }
