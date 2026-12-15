@@ -41,8 +41,8 @@ const PL = {
   // strony projektów
   'I designed and built the website for an industrial cleaning company from Szczecin, and I keep it up to date. I also created its visual system and a motion-graphic ad for Instagram.':
     'Zaprojektowałem i zbudowałem stronę firmy sprzątania przemysłowego ze Szczecina i dbam o jej aktualność. Stworzyłem też jej system wizualny i animowaną reklamę na Instagram.',
-  'A shooting range and event venue in Racław near Gorzów. I work on its marketing, its growth in Germany and its digital tools. I built AI agent prototypes in Botpress and created promotional films and graphics.':
-    'Strzelnica i miejsce eventów w Racławiu pod Gorzowem. Odpowiadam za marketing, rozwój na rynku niemieckim i narzędzia cyfrowe. Zbudowałem prototypy agentów AI w Botpress oraz filmy i grafiki promocyjne.',
+  'A shooting range and event venue in Racław near Gorzów. I worked on its marketing, digital tools and growth in Germany. I built AI agent prototypes in Botpress and made promotional films and graphics.':
+    'Strzelnica i miejsce eventów w Racławiu pod Gorzowem. Odpowiadałem za marketing, narzędzia cyfrowe i rozwój na rynku niemieckim. Zbudowałem prototypy agentów AI w Botpress i przygotowałem filmy oraz grafiki promocyjne.',
   'I designed and built a website concept for Casanova Barbershop in Gorzów Wielkopolski. The site takes visitors from the salon\'s atmosphere straight to Booksy booking and works on phone, tablet and desktop.':
     'Zaprojektowałem i zbudowałem koncept strony dla barbershopu Casanova w Gorzowie Wielkopolskim. Strona prowadzi klienta od klimatu salonu do rezerwacji przez Booksy i działa na telefonie, tablecie i komputerze.',
   '// Concept, design, code': '// Koncept, projekt, kod',
