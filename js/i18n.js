@@ -1,7 +1,7 @@
 // Dwie wersje językowe (EN domyślnie, PL). Teksty polskie w słowniku: klucz = tekst angielski z HTML.
 // Przełącznik EN / PL w lewym górnym rogu. Wybór zapamiętany w localStorage.
-import { loadGlyphs, glyphNodes } from './glyphs.js?v=20261215';
-import { EMAIL, PHONE } from './contact.js?v=20261215';
+import { loadGlyphs, glyphNodes } from './glyphs.js?v=20261216';
+import { EMAIL, PHONE } from './contact.js?v=20261216';
 
 const MAIL = `<a href="mailto:${EMAIL}" data-mail="text">`;
 const IG = '<a href="https://www.instagram.com/jzf_designe/" target="_blank" rel="noopener">';
