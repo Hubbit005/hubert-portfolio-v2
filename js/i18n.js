@@ -16,7 +16,7 @@ const PL = {
   'Email me': 'Napisz do mnie', 'Phone': 'Telefon', 'Call': 'Zadzwoń', [`Call ${PHONE}`]: `Zadzwoń: ${PHONE}`,
   // lista prac
   '// WEBSITE + MOTION': '// STRONA + ANIMACJE',
-  '// AI AGENT': '// AGENT AI', '// BARBERSHOP WEBSITE': '// STRONA BARBERSHOPU',
+  '// AI AGENT': '// AGENT AI', '// BARBERSHOP WEBSITE': '// STRONA BARBERSHOPU', '// RENOVATION WEBSITE': '// STRONA FIRMY REMONTOWEJ',
   // usługi
   'WEBSITES': 'STRONY INTERNETOWE', 'Design and code, from the first sketch to launch.': 'Projekt i kod, od pierwszego szkicu do startu.',
   'AI CHAT AGENTS': 'AGENCI AI NA STRONĘ', 'An assistant on your site that answers clients day and night.': 'Asystent na stronie, który odpowiada klientom o każdej porze.',
@@ -49,6 +49,14 @@ const PL = {
   'I designed and built a website concept for Casanova Barbershop in Gorzów Wielkopolski. The site takes visitors from the salon\'s atmosphere straight to Booksy booking and works on phone, tablet and desktop.':
     'Zaprojektowałem i zbudowałem koncept strony dla barbershopu Casanova w Gorzowie Wielkopolskim. Strona prowadzi klienta od klimatu salonu do rezerwacji przez Booksy i działa na telefonie, tablecie i komputerze.',
   '// Concept, design, code': '// Koncept, projekt, kod',
+  'I designed and built a website concept for POZIOM, a bathroom renovation and finishing company in Gorzów Wielkopolski. The site shows finished bathrooms before and after, explains the process step by step and leads visitors to a quick quote form. It works on phone, tablet and desktop.':
+    'Zaprojektowałem i zbudowałem koncept strony dla POZIOM, firmy remontowo-wykończeniowej z Gorzowa Wielkopolskiego. Strona pokazuje gotowe łazienki przed i po, krok po kroku wyjaśnia przebieg prac i prowadzi do krótkiego formularza wyceny. Działa na telefonie, tablecie i komputerze.',
+  'POZIOM homepage hero scrolling into the About section': 'Hero strony głównej POZIOM przewijane do sekcji „O firmie”',
+  'POZIOM homepage hero on a phone': 'Hero strony głównej POZIOM na telefonie',
+  'Before and after slider dragged across a renovated bathroom': 'Suwak przed i po przeciągany po wyremontowanej łazience',
+  'Typography and colours: Syncopate, Lexend and the level yellow': 'Typografia i kolory: Syncopate, Lexend i żółć poziomicy',
+  'Services and the five-step process with a filling level line': 'Usługi i przebieg prac krok po kroku z wypełniającą się linią',
+  'Quote form open on a phone': 'Formularz wyceny otwarty na telefonie',
   'CLIENT': 'KLIENT', 'SCOPE': 'ZAKRES', 'STACK': 'NARZĘDZIA',
   '// Basko Clean, B2B industrial cleaning': '// Basko Clean, sprzątanie przemysłowe B2B',
   '// KSK Pretor, shooting range and events': '// KSK Pretor, strzelnica i eventy',
