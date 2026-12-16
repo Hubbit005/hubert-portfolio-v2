@@ -1,10 +1,10 @@
 // Wejście strony głównej (wersja 3): glify, przewijanie sekcja po sekcji, scena z kryształem.
-import { renderGlyphs } from './glyphs.js?v=20261215';
-import { hideLoader } from './loader.js?v=20261215';
-import { initLang } from './i18n.js?v=20261215';
-import { addInertia } from './inertia.js?v=20261215';
-import { initHeroBlur } from './hero-blur.js?v=20261215';
-import { fillMail, initPhone } from './contact.js?v=20261215';
+import { renderGlyphs } from './glyphs.js?v=20261216';
+import { hideLoader } from './loader.js?v=20261216';
+import { initLang } from './i18n.js?v=20261216';
+import { addInertia } from './inertia.js?v=20261216';
+import { initHeroBlur } from './hero-blur.js?v=20261216';
+import { fillMail, initPhone } from './contact.js?v=20261216';
 
 const html = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -112,7 +112,7 @@ function startMotion() {
   gsap.ticker.add(() => { if (!gl) sections(progress(), frame()); });
 
   const start = async () => {
-    const { createScene } = await import('./scene.js?v=20261215');
+    const { createScene } = await import('./scene.js?v=20261216');
     // dotyk: tytuły zostają jako SVG w DOM (ostre natywnie), w scenie tylko tło i kryształ
     try { gl = createScene({ textEls: touch ? [] : [...document.querySelectorAll('.hero__title svg')] }); }
     catch (e) { console.warn('WebGL niedostępny, zostaje tło CSS', e); window.loader?.done('scene'); return; }
@@ -165,7 +165,7 @@ function startMotion() {
       acc = 0;
     });
 
-    const { addCrystal } = await import('./crystal.js?v=20261215');
+    const { addCrystal } = await import('./crystal.js?v=20261216');
     crystal = crystal3d = await addCrystal(gl);
     crystal.ready.then(() => window.loader?.done('scene'));
     html.classList.add('crystal');

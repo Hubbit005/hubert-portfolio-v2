@@ -3,7 +3,7 @@
 
 let font;
 export const loadGlyphs = (base = '') =>
-  font ??= fetch(base + 'assets/font/glyphs.json?v=20261215').then((r) => r.json());
+  font ??= fetch(base + 'assets/font/glyphs.json?v=20261216').then((r) => r.json());
 
 // Font nie ma polskich znaków poza Ó: brakujący znak rysuje litera bazowa (Ł -> L, Ą -> A ...).
 const fallback = (ch) => ({ Ł: 'L' })[ch] ?? ch.normalize('NFD')[0];

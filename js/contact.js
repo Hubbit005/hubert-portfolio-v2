@@ -1,5 +1,5 @@
 // Kontakt: jedyne miejsce z adresem e-mail i numerem telefonu na stronie.
-export const EMAIL = 'hubert.austria2025@gmail.com';
+export const EMAIL = 'kontakt@hubertskonieczny.pl';
 export const PHONE = '+48 696 471 878';
 const TEL = 'tel:' + PHONE.replaceAll(' ', '');
 

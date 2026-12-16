@@ -88,9 +88,9 @@ a:focus-visible { background-size: 100% 2px; text-decoration-color: transparent;
 .story { height: auto; min-height: 100vh; min-height: 100svh; }
 .story .frame { position: relative; top: auto; height: auto; transform: none; display: flex; flex-direction: column; align-items: center; padding-block: var(--sec-pad); }
 .story .frame > :not(.crystal-img) { position: relative; }
-.story__title { --gh: 46; width: calc(8 * var(--col) + 7 * var(--grid-gutter)); }
-.story__title .g { display: flex; flex-wrap: wrap; justify-content: center; column-gap: calc(var(--gh) * var(--u) * .335); white-space: normal; text-align: center; }
-.story__title .g svg { margin-bottom: calc(var(--gh) * var(--u) * -.1); } /* wiersz ciasno, prawie na wysokość liter */
+.story__title { --gh: 34; width: calc(8 * var(--col) + 7 * var(--grid-gutter)); }
+@media (min-width: 1441px) { .story__title { --u: 1px; } } /* siatka ma maks. 1280 px, więc glify też przestają rosnąć: najwyżej 4 wiersze */
+.story__title .g { display: flex; flex-wrap: wrap; justify-content: center; column-gap: calc(var(--gh) * var(--u) * .335); row-gap: calc(var(--gh) * var(--u) * .2); white-space: normal; text-align: center; }
 .story__text { margin-top: var(--s-32); width: calc(8 * var(--col) + 7 * var(--grid-gutter)); text-align: center; font-weight: 500; font-size: calc(11 * var(--u)); }
 .frame .story__text p { line-height: 1.45; }
 .story__text p + p { margin-top: var(--s-16); }
