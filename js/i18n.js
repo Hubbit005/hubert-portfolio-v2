@@ -52,7 +52,7 @@ const PL = {
   'I designed and built a website concept for POZIOM, a bathroom renovation and finishing company in Gorzów Wielkopolski. The site shows finished bathrooms before and after, explains the process step by step and leads visitors to a quick quote form. It works on phone, tablet and desktop.':
     'Zaprojektowałem i zbudowałem koncept strony dla POZIOM, firmy remontowo-wykończeniowej z Gorzowa Wielkopolskiego. Strona pokazuje gotowe łazienki przed i po, krok po kroku wyjaśnia przebieg prac i prowadzi do krótkiego formularza wyceny. Działa na telefonie, tablecie i komputerze.',
   'POZIOM homepage hero scrolling into the About section': 'Hero strony głównej POZIOM przewijane do sekcji „O firmie”',
-  'POZIOM homepage hero on a phone': 'Hero strony głównej POZIOM na telefonie',
+  'Before and after slider halfway on a phone': 'Suwak przed i po w połowie, na telefonie',
   'Before and after slider dragged across a renovated bathroom': 'Suwak przed i po przeciągany po wyremontowanej łazience',
   'Typography and colours: Syncopate, Lexend and the level yellow': 'Typografia i kolory: Syncopate, Lexend i żółć poziomicy',
   'Services and the five-step process with a filling level line': 'Usługi i przebieg prac krok po kroku z wypełniającą się linią',
