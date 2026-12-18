@@ -1,8 +1,8 @@
 // Strona projektu: kolumna z opisem, panele (na desktopie tor poziomy z js/work-track.js), wideo, CLOSE i Esc.
-import { renderGlyphs } from './glyphs.js?v=20261217';
-import { initLang } from './i18n.js?v=20261217';
-import { initTrack } from './work-track.js?v=20261217';
-import { hideLoader } from './loader.js?v=20261217';
+import { renderGlyphs } from './glyphs.js?v=20261218';
+import { initLang } from './i18n.js?v=20261218';
+import { initTrack } from './work-track.js?v=20261218';
+import { hideLoader } from './loader.js?v=20261218';
 
 const html = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

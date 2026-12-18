@@ -11,6 +11,49 @@ export function fillMail() {
   }
 }
 
+// Przyciski e-mail (data-mail: hero, O mnie, kontakt): klik kopiuje adres do schowka zamiast otwierać mailto
+// (mailto bez ustawionego programu pocztowego nic nie robi). Komunikat przy przycisku, w regionie aria-live; znika po 2 s.
+// Bez JS zostaje zwykły link mailto.
+export function initMailCopy() {
+  const tip = document.createElement('div');
+  tip.className = 'copied';
+  tip.setAttribute('role', 'status');
+  tip.setAttribute('aria-live', 'polite');
+  (document.querySelector('main') ?? document.body).append(tip);
+  let timer;
+  document.addEventListener('click', async (e) => {
+    const a = e.target.closest('[data-mail]');
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    await copy(EMAIL);
+    const r = a.getBoundingClientRect(), up = r.bottom > innerHeight - 64; // przy dolnej krawędzi: nad przyciskiem
+    tip.textContent = ''; // ten sam tekst drugi raz: czytnik i tak go ogłosi
+    tip.classList.toggle('is-up', up);
+    tip.style.left = `${r.left + r.width / 2}px`;
+    tip.style.top = `${up ? r.top - 10 : r.bottom + 10}px`;
+    requestAnimationFrame(() => {
+      tip.textContent = document.documentElement.lang === 'pl' ? 'E-mail skopiowany' : 'Email copied';
+      tip.classList.add('is-on');
+    });
+    clearTimeout(timer);
+    timer = setTimeout(() => tip.classList.remove('is-on'), 2000);
+  });
+}
+
+// Schowek: Clipboard API, a bez HTTPS lub bez uprawnień ukryte pole i execCommand('copy').
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); return; } catch {}
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.setAttribute('aria-hidden', 'true');
+  ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+  document.body.append(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch {}
+  ta.remove();
+}
+
 // Ikona telefonu obok przełącznika języka. Desktop: okienko z numerem (popover: zamyka klik obok i Esc).
 // Dotyk i reszta: od razu tel:.
 export function initPhone() {

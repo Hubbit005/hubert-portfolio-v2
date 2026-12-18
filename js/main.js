@@ -1,10 +1,11 @@
 // Wejście strony głównej (wersja 3): glify, przewijanie sekcja po sekcji, scena z kryształem.
-import { renderGlyphs } from './glyphs.js?v=20261217';
-import { hideLoader } from './loader.js?v=20261217';
-import { initLang } from './i18n.js?v=20261217';
-import { addInertia } from './inertia.js?v=20261217';
-import { initHeroBlur } from './hero-blur.js?v=20261217';
-import { fillMail, initPhone } from './contact.js?v=20261217';
+import { renderGlyphs } from './glyphs.js?v=20261218';
+import { hideLoader } from './loader.js?v=20261218';
+import { initLang } from './i18n.js?v=20261218';
+import { addInertia } from './inertia.js?v=20261218';
+import { initHeroBlur } from './hero-blur.js?v=20261218';
+import { fillMail, initPhone, initMailCopy } from './contact.js?v=20261218';
+import { initBtnWave } from './btn-wave.js?v=20261218';
 
 const html = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -13,10 +14,12 @@ const touch = matchMedia('(hover: none), (pointer: coarse)').matches;
 const phone = matchMedia('(max-width: 899px)'); // układ telefonu (css: .home do 899 px)
 
 fillMail();
+initMailCopy();
 initPhone();
 initLang();
 await renderGlyphs();
 initHeroBlur();
+initBtnWave();
 
 // Powrót ze strony projektu (?w=): ten projekt „pod kursorem”, dopóki kursor się nie ruszy.
 const back = document.querySelector(`.works__list a[href="work/${CSS.escape(new URLSearchParams(location.search).get('w') ?? '')}.html"]`);
@@ -112,7 +115,7 @@ function startMotion() {
   gsap.ticker.add(() => { if (!gl) sections(progress(), frame()); });
 
   const start = async () => {
-    const { createScene } = await import('./scene.js?v=20261217');
+    const { createScene } = await import('./scene.js?v=20261218');
     // dotyk: tytuły zostają jako SVG w DOM (ostre natywnie), w scenie tylko tło i kryształ
     try { gl = createScene({ textEls: touch ? [] : [...document.querySelectorAll('.hero__title svg')] }); }
     catch (e) { console.warn('WebGL niedostępny, zostaje tło CSS', e); window.loader?.done('scene'); return; }
@@ -165,7 +168,7 @@ function startMotion() {
       acc = 0;
     });
 
-    const { addCrystal } = await import('./crystal.js?v=20261217');
+    const { addCrystal } = await import('./crystal.js?v=20261218');
     crystal = crystal3d = await addCrystal(gl);
     crystal.ready.then(() => window.loader?.done('scene'));
     html.classList.add('crystal');
