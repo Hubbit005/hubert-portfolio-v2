@@ -1,7 +1,7 @@
 // Dwie wersje językowe (EN domyślnie, PL). Teksty polskie w słowniku: klucz = tekst angielski z HTML.
 // Przełącznik EN / PL w lewym górnym rogu. Wybór zapamiętany w localStorage.
-import { loadGlyphs, glyphNodes } from './glyphs.js?v=20261217';
-import { EMAIL, PHONE } from './contact.js?v=20261217';
+import { loadGlyphs, glyphNodes } from './glyphs.js?v=20261218';
+import { EMAIL, PHONE } from './contact.js?v=20261218';
 
 const MAIL = `<a href="mailto:${EMAIL}" data-mail="text">`;
 const IG = '<a href="https://www.instagram.com/jzf_designe/" target="_blank" rel="noopener">';
@@ -16,36 +16,34 @@ const PL = {
   'Email me': 'Napisz do mnie', 'Phone': 'Telefon', 'Call': 'Zadzwoń', [`Call ${PHONE}`]: `Zadzwoń: ${PHONE}`,
   // lista prac
   '// WEBSITE + MOTION': '// STRONA + ANIMACJE',
-  '// AI AGENT': '// AGENT AI', '// BARBERSHOP WEBSITE': '// STRONA BARBERSHOPU', '// RENOVATION WEBSITE': '// STRONA FIRMY REMONTOWEJ',
+  '// MARKETING + VIDEO': '// MARKETING + WIDEO', '// BARBERSHOP WEBSITE': '// STRONA BARBERSHOPU', '// RENOVATION WEBSITE': '// STRONA FIRMY REMONTOWEJ',
   // usługi
   'WEBSITES': 'STRONY INTERNETOWE', 'Design and code, from the first sketch to launch.': 'Projekt i kod, od pierwszego szkicu do startu.',
-  'AI CHAT AGENTS': 'AGENCI AI NA STRONĘ', 'An assistant on your site that answers clients day and night.': 'Asystent na stronie, który odpowiada klientom o każdej porze.',
-  'BRAND IDENTITY': 'IDENTYFIKACJA WIZUALNA', 'Logo, colours and type that work everywhere.': 'Logo, kolory i fonty, które działają wszędzie.',
-  'SOCIAL MEDIA': 'SOCIAL MEDIA', 'Instagram posts, reels and motion ads.': 'Posty na Instagram, rolki i reklamy z animacją.',
-  'BUSINESS CARDS': 'WIZYTÓWKI', 'Print-ready cards that match your brand.': 'Wizytówki gotowe do druku, spójne z marką.',
-  'BROCHURES': 'BROSZURY', 'Brochures and leaflets designed for print.': 'Broszury i ulotki zaprojektowane do druku.',
+  '3D &amp; MOTION WEBSITES': 'STRONY 3D I ANIMACJE', '3D effects, scroll animations and interactive elements.': 'Efekty 3D, animacje na scrollu i interaktywne elementy.',
+  'WEBSITE CARE': 'OPIEKA NAD STRONĄ', 'Hosting, domain, backups and small monthly updates.': 'Hosting, domena, kopie zapasowe i drobne zmiany co miesiąc.',
+  'SOCIAL MEDIA': 'SOCIAL MEDIA', 'Instagram posts, reels and animated ads.': 'Posty na Instagram, rolki i reklamy z animacją.',
+  'BUSINESS CARDS': 'WIZYTÓWKI', 'Print-ready business cards, consistent with the brand.': 'Wizytówki gotowe do druku, spójne z marką.',
+  'BROCHURES': 'BROSZURY', 'Brochures and flyers designed for print.': 'Broszury i ulotki zaprojektowane do druku.',
   // o mnie (nagłówek z glifów bez polskich liter)
-  'WEB DESIGN, 3D WEBSITES, WEBGL, UI/UX, AI AGENTS, AI VIDEO, MOTION ADS, 3D MODELS, POSTERS, BUSINESS CARDS':
-    'WEB DESIGN, STRONY 3D, WEBGL, UI/UX, AGENCI AI, WIDEO AI, REKLAMY MOTION, MODELE 3D, PLAKATY, WIZYTOWKI',
-  "I'm a <b>web designer, creative developer and AI builder</b>. I design and build <b>immersive websites with 3D and motion</b> for <b>local businesses</b>, and I find the right idea for almost any brand.":
-    'Jestem <b>web designerem, creative developerem i twórcą rozwiązań AI</b>. Projektuję i buduję <b>immersyjne strony z 3D i animacją</b> dla <b>lokalnych firm</b> i dla prawie każdej marki znajdę właściwy pomysł.',
-  'Right now I work as a <b>freelancer</b> while studying. Besides websites, I create <b>AI chat agents, AI video, 3D models and marketing strategies</b>, as well as posters and business cards.':
-    'Obecnie pracuję jako <b>freelancer</b> i studiuję. Poza stronami tworzę <b>agentów AI, wideo AI, modele 3D i strategie marketingowe</b>, a także plakaty i wizytówki.',
-  "I've worked with <b>KSK Pretor and Basko Clean</b>, and created a concept for <b>Casanova Barbershop</b>. My daily tools: <b>Claude Code, Three.js, WebGL, GSAP, Higgsfield, Botpress, Figma and Penpot</b>.":
-    'Współpracowałem z <b>KSK Pretor i Basko Clean</b>, a dla <b>Casanova Barbershop</b> stworzyłem koncept. Na co dzień pracuję w <b>Claude Code, Three.js, WebGL, GSAP, Higgsfield, Botpress, Figmie i Penpocie</b>.',
-  'What makes me different: <b>one person from the first sketch to launch</b>. Design, copy, code, AI agent and promo video. You get <b>agency-level 3D and motion on a small-business budget</b>, with one point of contact.':
-    'Czym się wyróżniam: <b>jedna osoba od pierwszego szkicu do startu strony</b>. Projekt, teksty, kod, agent AI i film promocyjny. Dostajesz <b>efekty 3D i animacje na poziomie agencji w budżecie małej firmy</b> i jeden kontakt.',
-  "What I love most is imagining something that doesn't exist yet and then building it. No fixed templates, just <b>creative problem solving</b> and <b>new AI tools</b> I test every week.":
-    'Najbardziej lubię wymyślić coś, czego jeszcze nie ma, a potem to zbudować. Bez sztywnych szablonów: <b>kreatywne rozwiązywanie problemów</b> i <b>nowe narzędzia AI</b>, które testuję co tydzień.',
-  'Before the web, I worked as a <b>personal trainer</b>. Powerlifting, skiing, water polo and climbing taught me the discipline I bring to every project.':
-    'Zanim zająłem się stronami, pracowałem jako <b>trener personalny</b>. Trójbój, narciarstwo, piłka wodna i wspinaczka nauczyły mnie dyscypliny, którą wnoszę do każdego projektu.',
-  [`If you want to work together, <b>send me an email</b> at ${MAIL}${EMAIL}</a> or find me on ${IG}Instagram</a> and ${LI}LinkedIn</a>.`]:
+  'WEB DESIGN, 3D WEBSITES, WEBGL, UI/UX, AI VIDEO, MOTION ADS, 3D MODELS, POSTERS, BUSINESS CARDS':
+    'WEB DESIGN, STRONY 3D, WEBGL, UI/UX, WIDEO AI, REKLAMY MOTION, MODELE 3D, PLAKATY, WIZYTOWKI',
+  "I'm a <b>web designer</b>. For almost a year I've been <b>designing and building websites for small businesses</b>, including sites with <b>animation and 3D effects</b>. I work as a <b>freelancer</b> and study at the same time.":
+    'Jestem <b>web designerem</b>. Od niespełna roku <b>projektuję i buduję strony internetowe dla małych firm</b>, w tym strony z <b>animacją i efektami 3D</b>. Pracuję jako <b>freelancer</b> i równolegle studiuję.',
+  'My first projects were for businesses I work with. For <b>Basko Clean</b>, a cleaning company in Szczecin, I designed and built the website and I create their social media content and ads. For the <b>KSK Pretor</b> shooting range I prepared a marketing plan, promotional videos and a 3D model.':
+    'Pierwsze realizacje zrobiłem dla firm, z którymi współpracuję. Dla <b>Basko Clean</b>, firmy sprzątającej ze Szczecina, zaprojektowałem i zbudowałem stronę oraz przygotowuję treści do social mediów i reklamy. Dla strzelnicy <b>KSK Pretor</b> przygotowałem plan marketingowy, filmy promocyjne i model 3D.',
+  'The other projects in my portfolio are <b>concepts</b>: <b>Casanova</b> (barbershop), <b>POZIOM</b> (interior finishing company) and <b>Noctelle</b> (jewellery brand). I build them to test new solutions before I offer them to clients.':
+    'Pozostałe projekty w portfolio to <b>koncepty</b>: <b>Casanova</b> (barbershop), <b>POZIOM</b> (firma wykończeniowa) i <b>Noctelle</b> (marka biżuterii). Robię je, żeby sprawdzać nowe rozwiązania, zanim zaproponuję je klientom.',
+  'I work daily in <b>Claude Code, Three.js, WebGL, GSAP, Higgsfield, Figma and Penpot</b>. I keep testing new tools and use the ones that prove themselves in projects.':
+    'Na co dzień pracuję w <b>Claude Code, Three.js, WebGL, GSAP, Higgsfield, Figmie i Penpocie</b>. Nowe narzędzia testuję na bieżąco i do projektów biorę te, które się sprawdzają.',
+  'What you get: <b>one person from the first sketch to launch</b>. Design, copy, code and deployment, with one point of contact throughout.':
+    'Co dostajesz: <b>jedną osobę od pierwszego szkicu do startu strony</b>. Projekt, teksty, kod i wdrożenie, a przez cały projekt jeden kontakt.',
+  [`If you'd like to work together, <b>write to me</b> at ${MAIL}${EMAIL}</a> or find me on ${IG}Instagram</a> and ${LI}LinkedIn</a>.`]:
     `Jeśli chcesz współpracować, <b>napisz do mnie</b> na ${MAIL}${EMAIL}</a> albo znajdź mnie na ${IG}Instagramie</a> i ${LI}LinkedInie</a>.`,
   // strony projektów
   'I designed and built the website for an industrial cleaning company from Szczecin, and I keep it up to date. I also created its visual system and a motion-graphic ad for Instagram.':
     'Zaprojektowałem i zbudowałem stronę firmy sprzątania przemysłowego ze Szczecina i dbam o jej aktualność. Stworzyłem też jej system wizualny i animowaną reklamę na Instagram.',
-  'A shooting range and event venue in Racław near Gorzów. I worked on its marketing, digital tools and growth in Germany. I built AI agent prototypes in Botpress and made promotional films and graphics.':
-    'Strzelnica i miejsce eventów w Racławiu pod Gorzowem. Odpowiadałem za marketing, narzędzia cyfrowe i rozwój na rynku niemieckim. Zbudowałem prototypy agentów AI w Botpress i przygotowałem filmy oraz grafiki promocyjne.',
+  'A shooting range and event venue in Racław near Gorzów. I worked on its marketing, digital tools and growth in Germany. I made promotional films and graphics.':
+    'Strzelnica i miejsce eventów w Racławiu pod Gorzowem. Odpowiadałem za marketing, narzędzia cyfrowe i rozwój na rynku niemieckim. Przygotowałem filmy oraz grafiki promocyjne.',
   'I designed and built a website concept for Casanova Barbershop in Gorzów Wielkopolski. The site takes visitors from the salon\'s atmosphere straight to Booksy booking and works on phone, tablet and desktop.':
     'Zaprojektowałem i zbudowałem koncept strony dla barbershopu Casanova w Gorzowie Wielkopolskim. Strona prowadzi klienta od klimatu salonu do rezerwacji przez Booksy i działa na telefonie, tablecie i komputerze.',
   '// Concept, design, code': '// Koncept, projekt, kod',
@@ -61,7 +59,7 @@ const PL = {
   '// Basko Clean, B2B industrial cleaning': '// Basko Clean, sprzątanie przemysłowe B2B',
   '// KSK Pretor, shooting range and events': '// KSK Pretor, strzelnica i eventy',
   '// Design, code, video, social media': '// Projekt, kod, wideo, social media',
-  '// Strategy, marketing, video, 3D, AI agent': '// Strategia, marketing, wideo, 3D, agent AI',
+  '// Strategy, marketing, video, 3D': '// Strategia, marketing, wideo, 3D',
   // opisy obrazów i wideo na stronie Casanovy (alt / aria-label)
   'Casanova Nº1 Barber perfume bottle on the product page': 'Flakon perfum Casanova Nº1 Barber na stronie produktu',
   'Casanova homepage hero scrolling into the salon picker': 'Hero strony głównej Casanovy przewijane do wyboru salonu',
@@ -108,7 +106,7 @@ const PL = {
   'Story: new week, pick your weapon': 'Relacja: nowy tydzień, wybierz broń',
 };
 
-const SEL = '.hero__sub, .hero__cta a, .phone__call, .works__list span, .services__list b, .services__list span, .story__text p, .panel__desc, .panel__meta dt, .panel__meta dd, [data-glyph]';
+const SEL = '.hero__sub, .btn__t, .phone__call, .works__list span, .services__list b, .services__list span, .story__text p, .panel__desc, .panel__meta dt, .panel__meta dd, [data-glyph]';
 const store = { get: () => { try { return localStorage.getItem('lang'); } catch { return null; } }, set: (v) => { try { localStorage.setItem('lang', v); } catch {} } };
 let lang = store.get() || 'en';
 

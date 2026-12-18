@@ -49,17 +49,34 @@ a:focus-visible { background-size: 100% 2px; text-decoration-color: transparent;
 .hero .crystal-img { --cx: 1125; --cy: 325; --cs: 140; }
 .hero__cta { top: calc(684 * var(--u)); left: 0; right: 0; display: flex; justify-content: center; gap: var(--s-16); }
 
-/* Przyciski kontaktu (hero, okienko telefonu): obrys, przy hoverze przebiega odblask (tylko transform) */
-.btn { position: relative; overflow: hidden; display: inline-block; padding: var(--s-16) var(--s-24); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 999px; background: none; font: 700 max(12px, calc(12 * var(--u))) / 1 var(--font); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
-.btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, var(--light-ice) 40%, transparent) 50%, transparent 70%); transform: translateX(-100%); pointer-events: none; }
+/* Przyciski kontaktu (hero, okienko telefonu): obrys; przy hoverze jaśniejszy */
+.btn { position: relative; display: inline-block; padding: var(--s-16) var(--s-24); border: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); border-radius: 999px; background: none; font: 700 max(12px, calc(12 * var(--u))) / 1 var(--font); letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; }
 .btn:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { border-color: var(--ink); }
 }
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .btn { transition: border-color .3s; }
-  .btn:hover::after { transform: translateX(100%); transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
 }
+
+/* Przyciski pod hero: fala aberracji (js/btn-wave.js), wygląd jak TEXT_FRAG w js/scene.js:
+   rozmyta kopia, czerwień przed nią i błękit za nią wzdłuż kierunku (1, .16). --x: środek pasma, --b: jego szerokość,
+   --a: siła całości, za pasmem zostaje 35%. W tym samym miejscu gaśnie ostry tekst (--o: jego lewa krawędź). */
+.btn--wave { --x: -100px; --b: 40px; --a: 0; --o: 0px;
+  --m0: calc(var(--a) * .35); --m1: var(--a);
+  --band: linear-gradient(90deg, rgb(0 0 0 / var(--m0)) calc(var(--x) - var(--b)), rgb(0 0 0 / var(--m1)) calc(var(--x) - var(--b) * .3), rgb(0 0 0 / var(--m1)) calc(var(--x) + var(--b) * .3), transparent calc(var(--x) + var(--b)));
+  --sharp: linear-gradient(90deg, rgb(0 0 0 / calc(1 - var(--m0))) calc(var(--x) - var(--o) - var(--b)), rgb(0 0 0 / calc(1 - var(--m1))) calc(var(--x) - var(--o) - var(--b) * .3), rgb(0 0 0 / calc(1 - var(--m1))) calc(var(--x) - var(--o) + var(--b) * .3), #000 calc(var(--x) - var(--o) + var(--b))); }
+.btn__t { display: inline-block; }
+.btn--wave[data-t] .btn__t { -webkit-mask-image: var(--sharp); mask-image: var(--sharp); }
+.btn--wave[data-t]::before { content: attr(data-t); position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; padding: inherit; border: inherit; border-color: var(--ink); border-radius: inherit; pointer-events: none;
+  filter: blur(.08em) drop-shadow(.24em -.04em 0 var(--light-red)) drop-shadow(-.24em .04em 0 color-mix(in srgb, var(--light-blue) 75%, transparent));
+  -webkit-mask-image: var(--band); mask-image: var(--band); }
+
+/* Komunikat „Email copied” przy przycisku e-mail (js/contact.js) */
+.copied { position: fixed; z-index: 5; padding: 8px 12px; border: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 999px; background: var(--card-bg); color: var(--ink); font: 500 max(11px, calc(11 * var(--u))) / 1 var(--font); letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; pointer-events: none; transform: translateX(-50%); opacity: 0; transition: opacity .4s; }
+.copied.is-up { transform: translate(-50%, -100%); }
+.copied.is-on { opacity: 1; transition-duration: .2s; }
+@media (prefers-reduced-motion: reduce) { .copied { transition: none; } }
 
 /* 02 Selected Works */
 .works__title { --gh: 36.5; top: calc(309 * var(--u)); left: calc(var(--grid-x) + 2 * (var(--col) + var(--grid-gutter))); /* kolumna 3 */ display: flex; flex-direction: column; gap: calc(6 * var(--u)); }
@@ -76,11 +93,15 @@ a:focus-visible { background-size: 100% 2px; text-decoration-color: transparent;
 .works .crystal-img { --cx: 800; --cy: 280; --cs: 300; }
 
 /* 03 Services: minimalnie, bez kart i ikon. Siatka 3 x 2, cienka linia nad każdą usługą. */
-.services__title { --gh: 34; top: calc(266 * var(--u)); left: 0; right: 0; display: flex; justify-content: center; }
-.services__list { top: calc(390 * var(--u)); left: 0; right: 0; margin: 0 auto; width: calc(10 * var(--col) + 9 * var(--grid-gutter)); /* kolumny 2–11 */ display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--grid-gutter); row-gap: calc(44 * var(--u)); }
-.services__list li { padding-top: calc(14 * var(--u)); border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
-.services__list b { display: block; font-weight: 700; font-size: calc(14 * var(--u)); }
-.services__list span { display: block; margin-top: calc(6 * var(--u)); font-weight: 500; font-size: calc(12 * var(--u)); color: var(--ink-2); }
+/* Tytuł i siatka w kolumnie wyśrodkowanej w pionie; szerokość ok. 84vw (maks. 1400 px), tytuł przy lewej krawędzi siatki. */
+.services .frame { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.services .frame > :not(.crystal-img) { position: relative; width: min(84vw, 1400px); }
+.services__title { --gh: 34; display: flex; justify-content: flex-start; }
+.services__list { margin-top: clamp(32px, 4.4vw, 72px); display: grid; grid-template-columns: repeat(3, 1fr); column-gap: clamp(24px, 3.4vw, 64px); row-gap: clamp(36px, 5vw, 80px); }
+.services__list li { padding-top: clamp(14px, 1.3vw, 22px); border-top: 1px solid color-mix(in srgb, var(--ink) 18%, transparent); }
+.services__list b { display: block; font-weight: 700; font-size: clamp(15px, 1.6vw, 26px); line-height: 1.25; }
+.services__list span { display: block; margin-top: clamp(8px, .8vw, 14px); font-weight: 500; font-size: clamp(12px, 1.05vw, 17px); color: var(--ink-2); }
+@media (max-width: 1023px) { .services__list { grid-template-columns: repeat(2, 1fr); } } /* tablet: 2 x 3 */
 .services .crystal-img { --cx: 1195; --cy: 115; --cs: 110; }
 
 /* 04 My Story (jak „about” u Doriana): nagłówek z listą specjalizacji, pod nim kolumna akapitów (kolumny 3–10).
@@ -132,11 +153,12 @@ a:focus-visible { background-size: 100% 2px; text-decoration-color: transparent;
   .works__list { margin-top: calc(46 * var(--u)); text-align: left; font-size: 16px; line-height: calc(28 * var(--u)); }
   .works .crystal-img { --cx: 225; --cy: 150; --cs: 420; }
 
+  .services .frame > :not(.crystal-img) { width: 100%; }
   .services__title { --gh: 30; }
-  .services__list { margin: calc(36 * var(--u)) 0 0; width: 100%; grid-template-columns: 1fr; row-gap: 18px; text-align: left; }
+  .services__list { margin-top: 32px; column-gap: var(--grid-gutter); row-gap: 20px; text-align: left; }
   .services__list li { padding-top: 10px; }
-  .services__list b { font-size: 14px; }
-  .services__list span { font-size: 12px; margin-top: 4px; }
+  .services__list b { font-size: 15px; }
+  .services__list span { font-size: 13px; margin-top: 4px; }
   .services .crystal-img { --cx: 260; --cy: 0; --cs: 240; }
 
   /* O mnie: tekst 12px (minimum), ciasne odstępy. Padding na ramce; dłuższa niż ekran zaczyna się od góry (margin auto). */
@@ -148,6 +170,7 @@ a:focus-visible { background-size: 100% 2px; text-decoration-color: transparent;
   .story__text p + p { margin-top: 6px; }
   .story .crystal-img { --cx: 325; --cy: -20; --cs: 90; }
 }
+@media (max-width: 599px) { .services__list { grid-template-columns: 1fr; row-gap: 16px; } } /* telefon: 1 kolumna */
 /* Niski ekran (Safari z paskami: 390 x 844 daje ok. 664 px svh): ciaśniej, bez skracania tekstu i bez schodzenia poniżej 12px */
 @media (max-width: 899px) and (max-height: 780px) {
   .story__title { --gh: 20; }
