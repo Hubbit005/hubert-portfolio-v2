@@ -10,8 +10,8 @@ const PL = {
   // napisy z glifów (font demo nie ma polskich liter, więc słowa bez ogonków)
   'SELECTED': 'WYBRANE', 'WORKS': 'PRACE', 'SERVICES': 'OFERTA', 'My story': 'O mnie', 'SOCIALS': 'KONTAKT', 'CLOSE': 'ZAMKNIJ',
   // hero
-  'A Poland-based web designer building immersive, AI-powered websites <br>for brands that want to be remembered.':
-    'Web designer z Polski. Tworzę immersyjne strony z AI <br>dla marek, które chcą zostać zapamiętane.',
+  'A Poland-based web designer building immersive websites <br>for brands that want to be remembered.':
+    'Web designer z Polski. Tworzę immersyjne strony <br>dla marek, które chcą zostać zapamiętane.',
   // kontakt: przyciski pod hero, telefon obok przełącznika języka
   'Email me': 'Napisz do mnie', 'Phone': 'Telefon', 'Call': 'Zadzwoń', [`Call ${PHONE}`]: `Zadzwoń: ${PHONE}`,
   // lista prac
