@@ -1,0 +1,21 @@
+# Statyczna strona bez kroku budowania. Netlify publikuje folder główny repo z gałęzi main.
+[build]
+  publish = "."
+  command = ""
+
+# Biblioteki i pliki ze strony: długi cache (CSS i JS mają ?v=RRRRMMDD w adresie).
+[[headers]]
+  for = "/vendor/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
