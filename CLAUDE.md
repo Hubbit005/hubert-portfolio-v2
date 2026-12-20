@@ -1,7 +1,7 @@
 # Portfolio Huberta – wersja 3 (repo v2)
 
-Statyczna strona bez kroku budowania. GitHub Pages serwuje gałąź `main`, folder `/ (root)`.
-Adres: https://hubbit005.github.io/hubert-portfolio-v2/
+Statyczna strona bez kroku budowania. Netlify publikuje gałąź `main`, folder `/ (root)` (konfiguracja: `netlify.toml`).
+Adres: https://www.hubertskonieczny.pl/ (Netlify, od 20.12.2026). Stary adres GitHub Pages: https://hubbit005.github.io/hubert-portfolio-v2/
 
 Wersja 2 to kopia strony z repo `Hubbit005/hubert-portfolio`. Stare repo zostaje bez zmian, nie ruszaj go.
 
